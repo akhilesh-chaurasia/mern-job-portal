@@ -5,6 +5,11 @@ const companySchema = new mongoose.Schema({
   email: { type: String, unique: true },
   location: String,
   password: String,
+    status: {
+    type: String,
+    enum: ["Pending", "Approved", "Rejected"],
+    default: "Pending"
+  }
 }, { timestamps: true });
 
 // ✅ Fix: use the correct variable name

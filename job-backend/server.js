@@ -19,6 +19,16 @@ const studentRoutes = require("./routes/studentRoutes");
 const studentJobRoutes = require("./routes/studentJobRoutes");
 const studentAppRoutes = require("./routes/studentAppRoutes");
 
+
+const adminRoutes = require("./routes/adminRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const recruiterRoutes = require("./routes/recruiterRoutes");
+const publicJobRoutes = require("./routes/publicJobRoutes");
+const adminStudentRoutes = require("./routes/adminStudentRoutes");
+const notificationRoutes = require("./routes/notification");
+// const adminApplicationRoutes = require("./routes/adminApplicationRoutes");
+
+
 dotenv.config();
 const app = express();
 
@@ -28,7 +38,13 @@ connectDB();
 // ======================================================
 // 🧩 MIDDLEWARE
 // ======================================================
-app.use(cors());
+// app.use(cors());
+app.use(cors({
+  origin: ["http://localhost:5173", "http://localhost:3000"],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+}));
 app.use(bodyParser.json());
 app.use(express.json());
 
@@ -39,9 +55,7 @@ app.use("/uploads", express.static("uploads"));
 app.use("/uploads/resumes", express.static("uploads/resumes"));
 
 
-// ======================================================
 // 🏢 COMPANY + GENERAL ROUTES
-// ======================================================
 app.use("/api/auth", authRoutes); 
 app.use("/api/company", companyRoutes);
 app.use("/api/jobs", jobRoutes);
@@ -56,10 +70,16 @@ app.use("/api/student", studentRoutes);
 app.use("/api/student/jobs", studentJobRoutes);
 app.use("/api/student/applications", studentAppRoutes);
 
+app.use("/api/admin/students", adminStudentRoutes);
 
-// ======================================================
-// ❌ 404 HANDLER
-// ======================================================
+app.use("/api/admin", adminRoutes);
+// app.use("/api/admin/applications", adminApplicationRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/recruiters", recruiterRoutes);
+app.use("/api/jobs", publicJobRoutes);
+app.use(notificationRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
 });

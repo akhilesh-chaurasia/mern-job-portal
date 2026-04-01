@@ -50,7 +50,8 @@ router.put("/me", userMiddleware, async (req, res) => {
     const updatedUser = await User.findByIdAndUpdate(
       req.user?.id,
       { $set: updates },
-      { new: true } // ✅ FIXED
+      // { new: true } // ✅ FIXED
+      
     ).select("-password");
 
     if (!updatedUser)
@@ -208,9 +209,36 @@ router.post(
 );
 
 // ================= FETCH JOBS =================
+// router.get("/jobs", userMiddleware, async (req, res) => {
+//   try {
+//     const jobs = await Job.find({ status: "Open" })
+//       .populate("company", "companyName")
+//       .sort({ posted: -1 });
+
+//     const formattedJobs = jobs.map((job) => ({
+//       _id: job._id,
+//       title: job.title,
+//       location: job.location,
+//       type: job.type,
+//       department: job.department,
+//       description: job.description,
+//       posted: job.posted,
+//       status: job.status,
+//       companyName: job.company?.companyName || "N/A",
+//     }));
+
+//     res.json(formattedJobs);
+//   } catch (err) {
+//     console.error("FETCH JOBS ERROR:", err);
+//     res.status(500).json({ message: "Error fetching jobs" });
+//   }
+// });
 router.get("/jobs", userMiddleware, async (req, res) => {
   try {
-    const jobs = await Job.find({ status: "Open" })
+    const jobs = await Job.find({
+      status: "Open",
+      approvalStatus: "Approved"   // ✅ FILTER ADDED
+    })
       .populate("company", "companyName")
       .sort({ posted: -1 });
 
@@ -232,7 +260,6 @@ router.get("/jobs", userMiddleware, async (req, res) => {
     res.status(500).json({ message: "Error fetching jobs" });
   }
 });
-
 // ================= APPLY FOR JOB =================
 router.post("/applications", userMiddleware, async (req, res) => {
   try {

@@ -10,6 +10,20 @@ import "./pages/Student/Student.css";
 import CompanyLogin from "./pages/Company/CompanyLogin";
 import CompanyRegister from "./pages/Company/CompanyRegister";
 import CompanyDashboard from "./pages/Company/CompanyDashboard";
+// Admin
+import AdminLogin from "./pages/Admin/AdminLogin";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+import ManageStudents from "./pages/Admin/ManageStudents";
+import ManageRecruiters from "./pages/Admin/ManageRecruiters";
+import VerifyRecruiter from "./pages/Admin/VerifyRecruiter";
+import ApproveJobs from "./pages/Admin/ApproveJobs.jsx"; 
+// import MonitorApplications from "./pages/Admin/MonitorApplications";
+
+
+const PrivateRoute = ({ children }) => {
+  const token = localStorage.getItem("adminToken");
+  return token ? children : <Navigate to="/admin/login" />;
+};
 
 function App() {
   return (
@@ -57,8 +71,32 @@ function App() {
     </ProtectedRoute>
   }
 />
+    {/* Admin */}
+        <Route path="/admin/login" element={<AdminLogin />} />
 
-
+        <Route
+          path="/admin/dashboard"
+          element={
+            <PrivateRoute>
+              <AdminDashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route path="/students" element={<ManageStudents />} />
+        <Route path="/recruiters" element={<ManageRecruiters />} />
+        <Route path="/manage-recruiters" element={<ManageRecruiters />} />
+        <Route path="/verify-recruiter/:id" element={<VerifyRecruiter />} />
+        <Route path="/admin/approve-jobs" element={<ApproveJobs />} />
+        {/* <Route path="/api/admin/applications" element={<MonitorApplications/>} /> */}
+           {/* <Route
+          path="admin/applications"
+          element={
+            <AdminRoute>
+              <MonitorApplications />
+            </AdminRoute>
+          }
+        /> */}
+        
         {/* Optional 404 */}
         <Route
           path="*"

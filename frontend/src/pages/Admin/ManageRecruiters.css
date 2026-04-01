@@ -1,0 +1,139 @@
+.manage-recruiters {
+  padding: 20px;
+}
+
+.manage-recruiters table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.manage-recruiters th,
+.manage-recruiters td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.manage-recruiters button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+.manage-recruiters button:hover {
+  opacity: 0.8;
+}
+
+button:first-child {
+  color: white;
+}
+
+button:last-child {
+  color: rgb(102, 92, 110);
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: white;
+  font-size: 12px;
+}
+
+.status.pending {
+  background-color: gray;
+}
+
+.status.approved {
+  background-color: green;
+}
+
+.status.rejected {
+  background-color: red;
+  color: white ;
+}
+
+/* .top-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.top-bar input {
+  padding: 8px;
+  width: 60%;
+  border-radius: 6px;
+}
+
+.top-bar select {
+  padding: 8px;
+  border-radius: 6px;
+} */
+
+
+/* 🔍 Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Search Input */
+.top-bar input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.3s;
+  background: white;
+}
+
+.top-bar input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Filter Dropdown */
+.top-bar select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+
+/* .pagination {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  margin: 5px;
+} */
+
+.pagination {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  margin: 5px;
+  border-radius: 6px;
+  background: #007bff;
+  color: white;
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-weight: 500;
+  margin: 0 10px;
+}

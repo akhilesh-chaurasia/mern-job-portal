@@ -12,8 +12,20 @@ const studentSchema = new mongoose.Schema({
   phone: String,
   skills: String,
   bio: String,
-  profilePic: String
+  profilePic: String,
+
+  // ✅ ADD THESE 3 FIELDS (everything else stays exactly as-is)
+role: { type: String, default: "student" },
+approvalStatus: {
+  type: String,
+  enum: ["Pending", "Approved", "Rejected", "Notified"],
+  default: "Pending",
+},
+adminNotes: String,
+adminActionDate: { type: Date }, //add me
 });
+
+
 
 // Fix OverwriteModelError
 module.exports =

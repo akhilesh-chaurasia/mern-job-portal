@@ -30,7 +30,7 @@ export default function HomePage() {
     {
       title: "Placement Panel",
       desc: "Coordinate placements, monitor progress, and manage data.",
-      link: "/login",
+      link: "/admin/login",
       buttonText: "Login",
       buttonColor: "bg-blue-600 hover:bg-blue-700",
     },
