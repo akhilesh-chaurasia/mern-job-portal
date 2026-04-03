@@ -622,9 +622,9 @@ function ActionMenu({ student, onView, onEdit, onApprove, onReject, onNotify, on
 
   return (
     <div className="action-menu" ref={menuRef}>
-      <button className="act-btn act-view" title="View details" onClick={() => onView(student)}>
+      {/* <button className="act-btn act-view" title="View details" onClick={() => onView(student)}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
+      </button> */}
       <button className={`act-btn act-more ${open ? "act-more-open" : ""}`} title="More actions" onClick={() => setOpen(!open)}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
       </button>
@@ -882,7 +882,10 @@ export default function ManageStudents() {
           <li className="active">👨‍🎓 Students</li>
           <li><Link to="/recruiters">🏢 Recruiters</Link></li>
           <li><Link to="/admin/approve-jobs">📄 Approve Jobs</Link></li>
-          <li>📬 Applications</li>
+            <li><Link to="/admin/applications">📬 Applications</Link></li>
+ <li>
+            <Link to="/admin/results">✅ Results</Link>
+          </li>
         </ul>
       </aside>
 

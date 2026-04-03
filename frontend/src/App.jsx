@@ -17,7 +17,9 @@ import ManageStudents from "./pages/Admin/ManageStudents";
 import ManageRecruiters from "./pages/Admin/ManageRecruiters";
 import VerifyRecruiter from "./pages/Admin/VerifyRecruiter";
 import ApproveJobs from "./pages/Admin/ApproveJobs.jsx"; 
-// import MonitorApplications from "./pages/Admin/MonitorApplications";
+import AdminApplications from "./pages/Admin/AdminApplications";
+import PlacementResults from "./pages/Admin/PlacementResults";
+import Reports from "./pages/Admin/Reports";     
 
 
 const PrivateRoute = ({ children }) => {
@@ -29,21 +31,15 @@ function App() {
   return (
     <>
       {/* Navbar */}
-      <nav className="flex justify-between items-center px-8 py-4 shadow-md bg-white">
+     <nav className="flex justify-between items-center px-8 py-4 shadow-md bg-white">
         <h1 className="text-2xl font-bold text-blue-600">Placement Portal</h1>
 
         <ul className="flex gap-6">
           <li>
-            <Link to="/" className="hover:text-blue-600">Home</Link>
-          </li>
-          <li>
-            <Link to="/about" className="hover:text-blue-600">About</Link>
-          </li>
-          <li>
-            <Link to="/contact" className="hover:text-blue-600">Contact</Link>
+            <Link to="/" className="hover:text-blue-600">Back To Home</Link>
           </li>
         </ul>
-      </nav>
+      </nav>    
 
       {/* Routes */}
       <Routes>
@@ -87,7 +83,10 @@ function App() {
         <Route path="/manage-recruiters" element={<ManageRecruiters />} />
         <Route path="/verify-recruiter/:id" element={<VerifyRecruiter />} />
         <Route path="/admin/approve-jobs" element={<ApproveJobs />} />
-        {/* <Route path="/api/admin/applications" element={<MonitorApplications/>} /> */}
+        <Route path="/admin/applications" element={<AdminApplications />} />
+        <Route path="/admin/results" element={<PlacementResults />} />
+        <Route path="/admin/reports" element={<Reports />} />        
+
            {/* <Route
           path="admin/applications"
           element={

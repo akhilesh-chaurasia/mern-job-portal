@@ -2206,7 +2206,7 @@ export default function ApproveJobs() {
             <Link to="/admin/results">✅ Results</Link>
           </li>
           <li>
-            <Link to="/admin/reports">📈 Reports</Link>
+            {/* <Link to="/admin/reports">📈 Reports</Link> */}
           </li>
         </ul>
       </aside>

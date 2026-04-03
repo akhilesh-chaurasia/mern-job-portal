@@ -88,6 +88,9 @@ const AdminDashboard = () => {
           <li>
             <Link to="/admin/applications">📬 Applications</Link>
           </li>
+ <li>
+            <Link to="/admin/results">✅ Results</Link>
+          </li>
         </ul>
       </aside>
 

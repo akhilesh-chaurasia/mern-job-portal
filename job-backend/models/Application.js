@@ -1,40 +1,106 @@
+// const mongoose = require("mongoose");
+
+// const applicationSchema = new mongoose.Schema(
+//   {
+//     student: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Student",
+//       required: true,
+//     },
+//     job: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Job",
+//       required: true,
+//     },
+//     status: {
+//       type: String,
+//       enum: ["applied", "shortlisted", "selected", "rejected"],
+//           // enum: ["Applied", "Under Review", "Pending", "Selected", "Rejected"],
+
+//       default: "applied",
+//     },
+//     appliedAt: {
+//       type: Date,
+//       default: Date.now,
+//     },
+//     // Admin notes (optional)
+//     adminNotes: {
+//       type: String,
+//       default: "",
+//     },
+//     // Track when status was last changed
+//     statusHistory: [
+//       {
+//         status: { type: String, required: true },
+//         changedAt: { type: Date, default: Date.now },
+//         changedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin" },
+//         reason: { type: String },
+//       },
+//     ],
+//   },
+//   {
+//     timestamps: true,
+//   }
+// );
+
+// // ═══════════════════════════════════════
+// // Prevent duplicate applications
+// // ═══════════════════════════════════════
+// applicationSchema.index({ student: 1, job: 1 }, { unique: true });
+
+// module.exports = mongoose.model("Application", applicationSchema);
+
+
 const mongoose = require("mongoose");
 
-const ApplicationSchema = new mongoose.Schema({
-  // --- NEW FIELD ---
-  // This links the application to a specific student
-  student: { 
-    type: mongoose.Schema.Types.ObjectId, 
-    ref: "Student", // ✅ Must match your student model
-    required: true 
+const applicationSchema = new mongoose.Schema(
+  {
+    student: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Student",
+      required: true,
+    },
+    job: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Job",
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: ["applied", "shortlisted", "selected", "rejected"],
+      default: "applied",
+    },
+    appliedAt: {
+      type: Date,
+      default: Date.now,
+    },
+    adminNotes: {
+      type: String,
+      default: "",
+    },
+    finalStatus: {
+      type: String,
+      enum: ["pending", "Selected", "Rejected"],
+      default: "pending",
+    },
+    publishedAt: {
+      type: Date,
+      default: null,
+    },
+    statusHistory: [
+      {
+        status: { type: String, required: true },
+        changedAt: { type: Date, default: Date.now },
+        changedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin" },
+        reason: { type: String },
+      },
+    ],
   },
+  {
+    timestamps: true,
+  }
+);
 
-  company: { 
-    type: mongoose.Schema.Types.ObjectId, 
-    ref: "Company", 
-    required: true 
-  },
-  // -----------------
+applicationSchema.index({ student: 1, job: 1 }, { unique: true });
 
-  name: { type: String, required: true },
-  email: { type: String, required: true },
-  
-  // Link to the specific Job ID
-  jobId: { type: mongoose.Schema.Types.ObjectId, ref: "Job" },
-  
-  // Store job title for easy display (optional if you populate jobId)
-  job: { type: String }, 
-  
-  university: { type: String },
-  gpa: { type: String },
-  appliedDate: { type: Date, default: Date.now },
-  status: { 
-    type: String, 
-    enum: ["Under Review", "Shortlisted", "Interview Scheduled", "Selected", "Rejected"], 
-    default: "Under Review" 
-  },
-  resume: { type: String }
-});
-
-// Avoid multiple model compilation errors in watch mode
-module.exports = mongoose.models.Application || mongoose.model("Application", ApplicationSchema);
+module.exports = mongoose.model("Application", applicationSchema);
