@@ -22,6 +22,10 @@ import PlacementResults from "./pages/Admin/PlacementResults";
 import Reports from "./pages/Admin/Reports";     
 
 
+import ForgotPassword from "./pages/Student/ForgotPassword.jsx";
+import ResetPassword from "./pages/Student/ResetPassword.jsx";
+
+
 const PrivateRoute = ({ children }) => {
   const token = localStorage.getItem("adminToken");
   return token ? children : <Navigate to="/admin/login" />;
@@ -56,7 +60,8 @@ function App() {
 
         {/* ✅ FIXED LINE */}
         <Route path="/student/dashboard" element={<StudentDashboard />} />
-
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+<Route path="/reset-password/:token" element={<ResetPassword />} />
 
 
 <Route

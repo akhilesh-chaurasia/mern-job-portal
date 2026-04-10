@@ -259,12 +259,11 @@ const [filterType, setFilterType] = useState("All");
 });
 
   const statusData = [
-  { name: "Applied", value: applications.filter(a => a.status === "Applied").length },
-  { name: "Selected", value: applications.filter(a => a.status === "Selected").length },
-  { name: "Rejected", value: applications.filter(a => a.status === "Rejected").length },
-  { name: "Pending", value: applications.filter(a => a.status === "Pending").length },
+  // { name: "Applied", value: applications.filter(a => a.status?.toLowerCase() === "applied").length },
+  { name: "Selected", value: applications.filter(a => a.status?.toLowerCase() === "selected").length },
+  { name: "Rejected", value: applications.filter(a => a.status?.toLowerCase() === "rejected").length },
+  { name: "Shortlisted", value: applications.filter(a => a.status?.toLowerCase().includes("short")).length },
 ];
-
 
 
   const calculateMatch = (studentSkills, jobTitle) => {
@@ -303,11 +302,10 @@ const [filterType, setFilterType] = useState("All");
   { name: "Jobs", count: jobs.length },
   { name: "Applications", count: applications.length },
   { name: "Interviews", count: interviews.length },
-  { name: "Applied", count: applications.filter(a => a.status === "Applied").length },
-  { name: "Selected", count: applications.filter(a => a.status === "Selected").length },
-  { name: "Rejected", count: applications.filter(a => a.status === "Rejected").length },
-  { name: "Pending", count: applications.filter(a => a.status === "Pending").length },
-];
+  // { name: "Applied", count: applications.filter(a => a.status?.toLowerCase() === "applied").length },
+  { name: "Selected", count: applications.filter(a => a.status?.toLowerCase() === "selected").length },
+  { name: "Rejected", count: applications.filter(a => a.status?.toLowerCase() === "rejected").length },
+{ name: "Shortlisted", count: applications.filter(a => a.status?.toLowerCase().includes("short")).length }];
 
   return (
     <>
@@ -772,34 +770,33 @@ const [filterType, setFilterType] = useState("All");
       </div>
 
       {/* Selected */}
-      {/* <div className={`p-3 rounded-xl shadow-sm hover:shadow-lg transition duration-300 transform hover:-translate-y-1 ${
+      <div className={`p-3 rounded-xl shadow-sm hover:shadow-lg transition duration-300 transform hover:-translate-y-1 ${
         darkMode ? "bg-gray-800" : "bg-white"
       }`}>
         <h3 className="text-sm text-gray-500">Selected</h3>
         <p className="text-xl font-semibold text-green-600">
-          {applications.filter((a) => a.status === "Selected").length}
+          {applications.filter((a) => a.status?.toLowerCase() === "selected").length}
         </p>
-      </div> */}
+      </div>
 
       {/* Rejected */}
-      {/* <div className={`p-3 rounded-xl shadow-sm hover:shadow-lg transition duration-300 transform hover:-translate-y-1 ${
+      <div className={`p-3 rounded-xl shadow-sm hover:shadow-lg transition duration-300 transform hover:-translate-y-1 ${
         darkMode ? "bg-gray-800" : "bg-white"
       }`}>
         <h3 className="text-sm text-gray-500">Rejected</h3>
         <p className="text-xl font-semibold text-red-500">
-          {applications.filter((a) => a.status === "Rejected").length}
+          {applications.filter((a) => a.status?.toLowerCase() === "rejected").length}
         </p>
-      </div> */}
+      </div>
 
       {/* Pending */}
-      {/* <div className={`p-3 rounded-xl shadow-sm hover:shadow-lg transition duration-300 transform hover:-translate-y-1 ${
+      <div className={`p-3 rounded-xl shadow-sm hover:shadow-lg transition duration-300 transform hover:-translate-y-1 ${
         darkMode ? "bg-gray-800" : "bg-white"
       }`}>
-        <h3 className="text-sm text-gray-500">Pending</h3>
+        <h3 className="text-sm text-gray-500">Shortlisted</h3>
         <p className="text-xl font-semibold text-yellow-500">
-          {applications.filter((a) => a.status === "Pending").length}
-        </p>
-      </div> */}
+{applications.filter((a) => a.status?.toLowerCase().includes("short")).length}        </p>
+      </div>
 
     </div>
 
@@ -860,7 +857,7 @@ const [filterType, setFilterType] = useState("All");
   </ResponsiveContainer>
 </div>
       {/* PIE CHART */}
-      {/* <div className={`p-6 rounded-2xl shadow-md transition ${
+      <div className={`p-6 rounded-2xl shadow-md transition ${
         darkMode ? "bg-gray-800 text-white" : "bg-white/80 backdrop-blur-lg border border-gray-200"
       }`}>
         <h2 className="text-lg font-semibold mb-4">🥧 Application Status</h2>
@@ -872,9 +869,10 @@ const [filterType, setFilterType] = useState("All");
                 <Cell
                   key={index}
                   fill={
-                    entry.name === "Applied" ? "#3b82f6" :
+                    // entry.name === "Applied" ? "#3b82f6" :
                     entry.name === "Selected" ? "#22c55e" :
-                    "#ef4444"
+                    entry.name === "Rejected" ? "#ef4444" :
+                    "#f59e0b"
                   }
                 />
               ))}
@@ -882,7 +880,7 @@ const [filterType, setFilterType] = useState("All");
             <Tooltip />
           </PieChart>
         </ResponsiveContainer>
-      </div> */}
+      </div>
 
     </div>
 
@@ -1174,9 +1172,9 @@ const [filterType, setFilterType] = useState("All");
 
         // 🎯 STATUS COLOR LOGIC
         const statusStyle =
-          app.status === "Selected"
+          app.status?.toLowerCase() === "selected"
             ? "text-green-500"
-            : app.status === "Rejected"
+            : app.status?.toLowerCase() === "rejected"
             ? "text-red-500"
             : "text-yellow-500";
 

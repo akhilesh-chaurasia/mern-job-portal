@@ -84,11 +84,11 @@ export default function Login() {
           </Link>
         </p>
 
-        {/* <p className="mt-2 text-center text-gray-600">
+        <p className="mt-2 text-center text-gray-600">
           <Link to="/forgot-password" className="text-yellow-600 hover:underline">
             Forgot Password?
           </Link>
-        </p> */}
+        </p>
       </div>
     </div>
   );
